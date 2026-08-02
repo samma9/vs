@@ -2,6 +2,7 @@
 
 from book import FictionBook, ReferenceBook
 from user import StudentUser, StaffUser, AdminUser
+from library import LibraryFacade
 
 # Polymorphism
 # User objects
@@ -37,8 +38,30 @@ def display_books(books):
         print()
 
 # Call functions to display user and book information
-display_users(users)
-display_books(books)
+#display_users(users)
+#display_books(books)
+
+# Facade
+# Create the facade object
+library = LibraryFacade()
+
+# Add books
+print(library.add_book(fiction))
+print(library.add_book(reference))
+
+print()
+
+# Register a user
+print(library.register_user(student1))
+
+print()
+
+# Borrow books through the facade
+print(library.borrow_book(student1, fiction))
+
+print()
+
+print(library.borrow_book(student1, reference))
 
 # Abstraction
 '''Borrow limits for different user types
