@@ -4,7 +4,6 @@ from book import FictionBook, ReferenceBook
 from user import StudentUser, StaffUser, AdminUser
 from library import LibraryFacade
 
-# Polymorphism
 # User objects
 student1 = StudentUser("Alice Johnson", "S001", 11)
 student2 = StudentUser("David Lee", "S002", 12)
@@ -19,7 +18,8 @@ reference = ReferenceBook("Encyclopedia Britannica", "Various Authors", "Referen
 users = [student1, student2, staff, admin]
 books = [fiction, reference]
 
-# Display user information
+# Polymorphism
+'''# Display user information
 def display_users(users):
     print("User Information:")
     print("-----------------")
@@ -39,7 +39,7 @@ def display_books(books):
 
 # Call functions to display user and book information
 #display_users(users)
-#display_books(books)
+#display_books(books)'''
 
 # Facade
 # Create the facade object
