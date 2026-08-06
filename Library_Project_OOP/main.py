@@ -18,6 +18,28 @@ reference = ReferenceBook("Encyclopedia Britannica", "Various Authors", "Referen
 users = [student1, student2, staff, admin]
 books = [fiction, reference]
 
+# Facade
+# Create the facade object
+library = LibraryFacade()
+
+# Add books
+print(library.add_book(fiction))
+print(library.add_book(reference))
+
+print()
+
+# Register a user
+print(library.register_user(student1))
+
+print()
+
+# Borrow books through the facade
+print(library.borrow_book(student1, fiction))
+
+print()
+
+print(library.borrow_book(student1, reference))
+
 # Polymorphism
 '''# Display user information
 def display_users(users):
@@ -40,28 +62,6 @@ def display_books(books):
 # Call functions to display user and book information
 #display_users(users)
 #display_books(books)'''
-
-# Facade
-# Create the facade object
-library = LibraryFacade()
-
-# Add books
-print(library.add_book(fiction))
-print(library.add_book(reference))
-
-print()
-
-# Register a user
-print(library.register_user(student1))
-
-print()
-
-# Borrow books through the facade
-print(library.borrow_book(student1, fiction))
-
-print()
-
-print(library.borrow_book(student1, reference))
 
 # Abstraction
 '''Borrow limits for different user types
