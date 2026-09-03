@@ -72,7 +72,7 @@ class StudentUser(LibraryUser):
         )
     
     def get_loan_period(self):
-        pass
+        return 14
         #print("Loan period for Student users is", 14, "days.")
 
 class StaffUser(LibraryUser):
@@ -97,7 +97,7 @@ class StaffUser(LibraryUser):
     
     def get_loan_period(self):
         #print("\nLoan period for Staff users is", 28, "days.")
-        pass
+        return 28
 
 class AdminUser(LibraryUser):
     def __init__(self, name, user_id, role):
@@ -120,7 +120,7 @@ class AdminUser(LibraryUser):
         )
     
     def get_loan_period(self):
-        loan_period = [14, 28, 56]
+        return 56
         #print("\nLoan period for Admin users is", 56, "days.")
     
 #user1 = User("Alice Zhou", "U001")

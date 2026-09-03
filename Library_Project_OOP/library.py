@@ -16,6 +16,9 @@ class LibraryFacade:
     def borrow_book(self, user, book):
         if user not in self.__users:
             return "The user is not registered."
+        
+        if not user.is_active:
+            return "The user account is inactive."
 
         if book not in self.__books:
             return "The book has not been added to the library."
