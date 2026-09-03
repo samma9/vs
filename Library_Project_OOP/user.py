@@ -120,7 +120,7 @@ class AdminUser(LibraryUser):
         )
     
     def get_loan_period(self):
-        pass
+        loan_period = [14, 28, 56]
         #print("\nLoan period for Admin users is", 56, "days.")
     
 #user1 = User("Alice Zhou", "U001")
