@@ -137,3 +137,38 @@ run_test(
     actual_result,
     expected_result
 )
+
+
+# Test 7 — Inactive user attempts to borrow
+inactive_library = LibraryFacade()
+
+inactive_student = StudentUser("Mia", "S003", 10)
+inactive_book = FictionBook(
+    "Animal Farm",
+    "George Orwell",
+    "Dystopian"
+)
+
+inactive_library.add_book(inactive_book)
+inactive_library.register_user(inactive_student)
+inactive_student.deactivate()
+
+actual_result = (
+    inactive_library.borrow_book(
+        inactive_student,
+        inactive_book
+    ),
+    inactive_book.available
+)
+
+expected_result = (
+    "The user account is inactive.",
+    True
+)
+
+run_test(
+    7,
+    "Inactive user attempts to borrow",
+    actual_result,
+    expected_result
+)
