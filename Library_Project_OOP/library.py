@@ -24,6 +24,7 @@ class LibraryFacade:
         result = book.borrow_item()
 
         if was_available and not book.available:
+            loan_period = 14
             loan_period = user.get_loan_period()
             return (
                 f"{result}\n"
