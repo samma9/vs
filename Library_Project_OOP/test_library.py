@@ -127,7 +127,7 @@ actual_result = library.borrow_book(
 )
 
 expected_result = (
-    "The Hobbit has been borrowed.\n"
+    "You have borrowed 'The Hobbit'.\n"
     "Loan period: 14 days."
 )
 
