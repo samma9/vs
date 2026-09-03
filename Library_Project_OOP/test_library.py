@@ -56,7 +56,7 @@ borrow_message = fiction_book.borrow_item()
 actual_result = (borrow_message, fiction_book.available)
 
 expected_result = (
-    "The Hobbit has been borrowed.",
+    "You have borrowed 'The Hobbit'.",
     False
 )
 
@@ -73,7 +73,7 @@ borrow_message = fiction_book.borrow_item()
 actual_result = (borrow_message, fiction_book.available)
 
 expected_result = (
-    "The Hobbit is already on loan.",
+    "'The Hobbit' is already on loan.",
     False
 )
 
@@ -96,7 +96,7 @@ borrow_message = reference_book.borrow_item()
 actual_result = (borrow_message, reference_book.available)
 
 expected_result = (
-    "World Atlas is for library use only and cannot be borrowed.",
+    "'World Atlas' is for library use only and cannot be borrowed.",
     True
 )
 

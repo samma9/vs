@@ -81,7 +81,7 @@ class FictionBook(Book):
             self.available = False
             return f"You have borrowed '{self.title}'."
         else:
-            return f"'{self.title}' has already been borrowed."
+            return f"'{self.title}' is already on loan."
 
 class ReferenceBook(Book):
     def __init__(self, title, author, library_section, available = True):
@@ -104,7 +104,7 @@ class ReferenceBook(Book):
         )
     
     def borrow_item(self):
-        return f"'{self.title}' is for library use only."
+        return f"'{self.title}' is for library use only and cannot be borrowed."
 
 #book1 = Book("1984", "George Orwell")
 #book2 = Book("To Kill a Mockingbird", "Harper Lee", False)
