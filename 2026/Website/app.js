@@ -28,3 +28,33 @@ if (img && caption) {
         }
     });
 }
+
+// Win #3: Subscribe form with friendly feedback (server-ready later)
+const form = document.querySelector('#subscribeForm');
+const emailInput = document.querySelector('#emailInput');
+const feedback = document.querySelector('#feedbackMsg');
+
+if (form && emailInput && feedback) {
+    form.addEventListener('submit', (e) => {
+        e.preventDefault(); // keep the page in place
+
+        const email = emailInput.value.trim();
+
+        // reset classes
+        feedback.classList.remove('feedback--error', 'feedback--ok');
+
+        if (!email.includes('@')) {
+            feedback.textContent = 'Please enter a valid email address.';
+            feedback.classList.add('feedback--error');
+            emailInput.focus();
+            return;
+        }
+
+        // Success path (for now, just a message)
+        feedback.textContent = 'Thanks! This would be sent to the server next lesson.';
+        feedback.classList.add('feedback--ok');
+
+        // Clear the field
+        form.reset();
+    });
+}

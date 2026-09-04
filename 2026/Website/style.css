@@ -106,3 +106,32 @@ img {
     color: #444;
     margin-top: 6px;
   }
+
+/* JS demo: subscribe form layout + feedback */
+#subscribeForm {
+    display: grid;
+    gap: 8px;
+    max-width: 420px;
+    margin: 16px 0;
+}
+
+#subscribeForm input[type="email"] {
+    padding: 8px 10px;
+    border: 1px solid #ccd1d5;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#subscribeForm button[type="submit"] {
+    align-self: start; /* keeps it left-aligned */
+}
+
+/* Feedback message states (set via JS) */
+#feedbackMsg {
+    min-height: 1.2em; /* reserves space so layout doesn't jump */
+    font-size: 0.95rem;
+    margin: 4px 0 0;
+}
+
+.feedback--error { color: #b00020; } /* red */
+.feedback--ok { color: #0a7d2a; } /* green */
