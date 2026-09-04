@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Introduction to Web Design</title>
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <button id="actionBtn">Click me</button>
 </head>
 <body>
     <h1>Exploring Front-End Development</h1>
@@ -13,6 +15,23 @@
     <p>
         <button id="actionBtn">Click Me!</button>
     </p>
-    <img src="Images/uluru.png" alt="Website under construction">
+    <figure>
+        <img id="uluruImage" src="Images/uluru.png" alt="Website under construction">
+        <figcaption id="uluruCaption" hidden>
+          Uluru - on the lands of the Aṉangu people.
+        </figcaption>
+      </figure>
+      <form id="subscribeForm">
+
+        <label for="emailInput">Email:</label>
+        <input
+            id="emailInput"
+            type="email"
+            required
+            placeholder="name@example.com"
+        >
+        <button type="submit">Subscribe</button>
+        <p id="feedbackMsg" aria-live="polite"></p>
+    </form>
 </body>
 </html>

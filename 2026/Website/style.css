@@ -83,3 +83,26 @@ img {
     display: block;    /* removes inline spacing */
     margin: 12px 0;    /* space above and below the image */
 }
+
+/* JS demo: Change background colour */
+.highlight {
+    background-color: #fff3cd;
+    transition: background-color 200ms;
+  }
+
+/* JS demo: Uluru image zoom and caption toggle */
+#uluruImage {
+    transition: transform 200ms ease;
+    cursor: zoom-in;
+  }
+  
+  .zoomed {
+    transform: scale(1.10);
+    cursor: zoom-out;
+  }
+  
+  figcaption {
+    font-size: 0.9rem;
+    color: #444;
+    margin-top: 6px;
+  }
