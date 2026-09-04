@@ -29,19 +29,20 @@ if (img && caption) {
     });
 }
 
-// Win #3: Subscribe form with friendly feedback (server-ready later)
+// Win #3: Subscribe form - send to Flask and show feedback
+
 const form = document.querySelector('#subscribeForm');
 const emailInput = document.querySelector('#emailInput');
 const feedback = document.querySelector('#feedbackMsg');
 
 if (form && emailInput && feedback) {
-    form.addEventListener('submit', (e) => {
-        e.preventDefault(); // keep the page in place
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        feedback.classList.remove('feedback--error', 'feedback--ok');
 
         const email = emailInput.value.trim();
-
-        // reset classes
-        feedback.classList.remove('feedback--error', 'feedback--ok');
 
         if (!email.includes('@')) {
             feedback.textContent = 'Please enter a valid email address.';
@@ -50,11 +51,33 @@ if (form && emailInput && feedback) {
             return;
         }
 
-        // Success path (for now, just a message)
-        feedback.textContent = 'Thanks! This would be sent to the server next lesson.';
-        feedback.classList.add('feedback--ok');
+        try {
+            const server = 'http://' + '127.0.0.1:5050';
 
-        // Clear the field
-        form.reset();
+            const res = await fetch(server + '/subscribe', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email: email })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                feedback.textContent = data.error || 'Sorry, that did not work.';
+                feedback.classList.add('feedback--error');
+                return;
+            }
+
+            feedback.textContent = data.message;
+            feedback.classList.add('feedback--ok');
+            form.reset();
+
+        } catch (err) {
+            feedback.textContent =
+                'Network error. Check that Flask is running.';
+            feedback.classList.add('feedback--error');
+        }
     });
 }
