@@ -1,0 +1,85 @@
+/* Step 1: Page foundation */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f9;
+    margin: 24px;
+    line-height: 1.5;
+  }
+
+/* Step 2: Regular h1 styling */
+h1 {
+    color: #1f3b73;
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+    margin: 0 0 16px 0; /* give it some space under the heading */
+  }
+
+/* Step 3: Banner container */
+.banner {
+    background: linear-gradient(90deg, #a33f1f, #d96b27); /* deep red to ochre */
+    color: white; 
+    padding: 18px;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+}
+
+/* h1 inside the banner */
+.banner h1 {
+    margin: 0;          
+    color: inherit;     /* inherits white from the banner container */
+    font-size: 2.5rem;
+    letter-spacing: 0.5px;
+    font-style: italic; /* optional: adds a creative, stylised feel */
+}
+
+/* Step 4: Paragraph styling */
+p {
+    font-size: 18px;
+    color: #333;
+    max-width: 65ch; /* keeps line length comfortable for reading */
+    margin-bottom: 16px;
+}
+
+/* Step 5: Link styling */
+a {
+    color: #a33f1f; /* deep warm red from the banner */
+    text-decoration: none; /* removes the default underline */
+    border-bottom: 1px solid rgba(163, 63, 31, 0.4); /* subtle underline effect */
+    padding-bottom: 2px;
+}
+
+a:hover,
+a:focus {
+    border-bottom-color: rgba(163, 63, 31, 0.9); /* stronger underline on hover */
+}
+
+/* Step 6: Button styling */
+button {
+    background-color: #ff9a2f; /* warm orange to match the Uluru palette */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 120ms ease, background-color 120ms ease;
+    margin: 8px 0;
+}
+
+button:hover,
+button:focus {
+   background-color: #e17b15; /* slightly darker orange on hover/focus */
+    transform: translateY(-1px); /* subtle lift effect */
+}
+
+/* Step 7: Image styling */
+img {
+    max-width: 500px; /* ensures the image doesn't grow too large */
+    width: 100%;      /* makes the image scale with its container */
+    height: auto;     /* keeps the correct proportions */
+    border-radius: 6px; /* softly rounded corners */
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); /* subtle shadow effect */
+    display: block;    /* removes inline spacing */
+    margin: 12px 0;    /* space above and below the image */
+}
