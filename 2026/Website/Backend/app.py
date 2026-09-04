@@ -1,8 +1,16 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+from pathlib import Path 
+import json
+
+DATA_DIR = Path(__file__).parent / "data"
+DATA_FILE = DATA_DIR / "subscribers.json"
 
 app = Flask(__name__)
 CORS(app)
+
+# ✅ NEW: temporary storage (disappears when server stops)
+subscribers = []
 
 @app.route("/")
 def home():
@@ -19,8 +27,19 @@ def subscribe():
             "ok": False,
             "error": "Please enter a valid email."
         }), 400
+    
+    # ✅ Store email in memory instead of just printing
+    subscribers.append(email)
+
+    print(f"[Subscribe] Received email: {email}") # existing line
+    print("Current subscribers:", subscribers)  # shows list growing
 
     print(f"[Subscribe] Received email: {email}")
+
+    subscribers.append(email)
+
+    print(f"[Subscribe] Received email: {email}") # existing line
+    print("Current subscribers:", subscribers)  # shows list growing    
 
     return jsonify({
         "ok": True,

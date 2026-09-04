@@ -37,19 +37,29 @@ const feedback = document.querySelector('#feedbackMsg');
 
 if (form && emailInput && feedback) {
 
+  const bypassBox = document.querySelector('#bypassClientValidation');
+
+if (bypassBox) {
+    bypassBox.addEventListener('change', function() {
+        form.noValidate = bypassBox.checked;
+    });
+}
+
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
 
         feedback.classList.remove('feedback--error', 'feedback--ok');
 
         const email = emailInput.value.trim();
+  const bypass = bypassBox?.checked;
 
-        if (!email.includes('@')) {
-            feedback.textContent = 'Please enter a valid email address.';
-            feedback.classList.add('feedback--error');
-            emailInput.focus();
-            return;
-        }
+  if (!bypass && !email.includes('@')) {
+      feedback.textContent = 'Please enter a valid email address.';
+      feedback.classList.add('feedback--error');
+      emailInput.focus();
+      return;
+  }
+
 
         try {
             const server = 'http://' + '127.0.0.1:5050';
