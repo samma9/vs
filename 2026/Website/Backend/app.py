@@ -9,8 +9,35 @@ DATA_FILE = DATA_DIR / "subscribers.json"
 app = Flask(__name__)
 CORS(app)
 
-# ✅ NEW: temporary storage (disappears when server stops)
-subscribers = []
+def load_subscribers_from_file():
+    if DATA_FILE.exists():
+        try:
+            with DATA_FILE.open("r", encoding="utf-8") as file:
+                data = json.load(file)
+
+            if isinstance(data, list):
+                return data
+
+        except Exception as error:
+            print("[Subscribers] Could not read subscribers.json:", error)
+
+    return []
+
+
+def save_subscribers_to_file(items):
+    try:
+        DATA_DIR.mkdir(exist_ok=True)
+
+        with DATA_FILE.open("w", encoding="utf-8") as file:
+            json.dump(items, file, indent=2)
+
+    except Exception as error:
+        print("[Subscribers] Could not write subscribers.json:", error)
+
+# Load saved emails, or start with an empty list
+subscribers = load_subscribers_from_file()
+
+print(f"[Subscribers] Loaded {len(subscribers)} from JSON.")
 
 @app.route("/")
 def home():
@@ -30,6 +57,7 @@ def subscribe():
     
     # ✅ Store email in memory instead of just printing
     subscribers.append(email)
+    save_subscribers_to_file(subscribers)
 
     print(f"[Subscribe] Received email: {email}") # existing line
     print("Current subscribers:", subscribers)  # shows list growing
@@ -45,6 +73,10 @@ def subscribe():
         "ok": True,
         "message": "Thanks! Your email was received."
     }), 201
+
+@app.get("/subscribers.json")
+def subscribers_json():
+    return jsonify(subscribers)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5050)
