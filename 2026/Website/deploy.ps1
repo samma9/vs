@@ -19,16 +19,16 @@ $sshArgs = @('-i', $Key, '-p', "$Port", '-o', 'BatchMode=yes', '-o', 'StrictHost
 $scpArgs = @('-i', $Key, '-P', "$Port", '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=accept-new')
 
 # Create the remote directory, then copy site assets and the Flask backend.
-& ssh @sshArgs "${User}@${HostName}" "mkdir -p '$RemoteDir/Backend/data' '$RemoteDir/Images'"
+& ssh @sshArgs "${User}@${HostName}" "mkdir -p `"`$HOME/website/Backend/data`" `"`$HOME/website/Images`""
 if ($LASTEXITCODE -ne 0) { throw 'Could not create the remote website directory.' }
 
-& scp @scpArgs (Join-Path $WebsiteDir 'index.html') (Join-Path $WebsiteDir 'app.js') (Join-Path $WebsiteDir 'style.css') "${User}@${HostName}:`$HOME/website/"
+& scp @scpArgs (Join-Path $WebsiteDir 'index.html') (Join-Path $WebsiteDir 'app.js') (Join-Path $WebsiteDir 'style.css') "${User}@${HostName}:~/website/"
 if ($LASTEXITCODE -ne 0) { throw 'Could not upload website files.' }
 
-& scp @scpArgs (Join-Path $WebsiteDir 'Images\uluru.png') "${User}@${HostName}:`$HOME/website/Images/"
+& scp @scpArgs (Join-Path $WebsiteDir 'Images\uluru.png') "${User}@${HostName}:~/website/Images/"
 if ($LASTEXITCODE -ne 0) { throw 'Could not upload website images.' }
 
-& scp @scpArgs (Join-Path $WebsiteDir 'Backend\app.py') "${User}@${HostName}:`$HOME/website/Backend/"
+& scp @scpArgs (Join-Path $WebsiteDir 'Backend\app.py') "${User}@${HostName}:~/website/Backend/"
 if ($LASTEXITCODE -ne 0) { throw 'Could not upload the Flask app.' }
 
 # Preserve existing subscriber data when it already exists on the server.
@@ -36,9 +36,9 @@ $remoteRestart = @'
 set -eu
 cd "$HOME/website/Backend"
 if [ ! -f data/subscribers.json ]; then printf '[]\n' > data/subscribers.json; fi
-# Stop a previous deployment if its PID file is valid.
+python -m pip install --user Flask flask-cors || { echo 'Could not install Flask dependencies on Termux.' >&2; exit 1; }
 if [ -f "$HOME/website/flask.pid" ]; then
-  old_pid=$(cat "$HOME/website/flask.pid")
+  old_pid=$(tr -d '\r\n' < "$HOME/website/flask.pid")
   case "$old_pid" in *[!0-9]*|'') old_pid='' ;; esac
   if [ -n "$old_pid" ] && kill -0 "$old_pid" 2>/dev/null; then
     kill "$old_pid" 2>/dev/null || true
@@ -58,6 +58,7 @@ echo 'Flask health check failed. Recent server log:' >&2
 tail -n 40 "$HOME/website/flask.log" >&2 || true
 exit 1
 '@
+$remoteRestart = $remoteRestart -replace "`r`n", "`n" -replace "`r", "`n"
 
 & ssh @sshArgs "${User}@${HostName}" $remoteRestart
 if ($LASTEXITCODE -ne 0) { throw "Remote Flask restart or health check failed (ssh exit $LASTEXITCODE). Review the remote log output above." }
