@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, render_template, request, jsonify
 from flask_cors import CORS
 from pathlib import Path 
 import json
@@ -41,7 +41,7 @@ print(f"[Subscribers] Loaded {len(subscribers)} from JSON.")
 
 @app.route("/")
 def home():
-    return "Hello, Flask is working!"
+    return render_template("index.html")
 
 @app.post("/subscribe")
 def subscribe():
@@ -79,4 +79,4 @@ def subscribers_json():
     return jsonify(subscribers)
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5050)
+    app.run(host="0.0.0.0", port=5050)
